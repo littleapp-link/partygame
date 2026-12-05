@@ -1,0 +1,52 @@
+/* Shared motion (STYLE §7): transform/opacity only, token durations and easings, reduced-motion fallbacks at the end.
+   Use the .anim-* classes once on an element (re-add after a reflow to replay; kit.replay() does that). */
+@keyframes pg-screen-in { from { opacity: 0; transform: translateY(var(--sp-2)); } to { opacity: 1; transform: none; } }
+@keyframes pg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pg-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes pg-shake { 0%, 100% { transform: none; } 20% { transform: translateX(calc(-1 * var(--sp-2))); } 40% { transform: translateX(var(--sp-2)); } 60% { transform: translateX(calc(-1 * var(--sp-1))); } 80% { transform: translateX(var(--sp-1)); } }
+@keyframes pg-flip { from { opacity: 0; transform: perspective(800px) rotateY(90deg); } to { opacity: 1; transform: perspective(800px) rotateY(0); } }
+@keyframes pg-cup-lift { 0% { transform: none; } 40% { transform: translateY(-8%) rotate(-2deg); } 100% { opacity: 0; transform: translateY(-90%) rotate(-10deg); } }
+@keyframes pg-tumble {
+  0% { opacity: 0; transform: translate(-30%, -60%) rotate(-200deg) scale(.7); }
+  60% { opacity: 1; transform: translate(4%, 4%) rotate(14deg) scale(1.04); }
+  80% { transform: translate(-2%, 0) rotate(-5deg); }
+  100% { transform: none; }
+}
+@keyframes pg-bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.25); } }
+@keyframes pg-slide-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pg-confetti {
+  0% { opacity: 1; transform: translate3d(0, -10vh, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0), 105vh, 0) rotate(var(--rot, 360deg)); }
+}
+@keyframes pg-draw-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes pg-bob { 0%, 100% { transform: none; } 50% { transform: translateY(calc(-1 * var(--sp-1))) rotate(-2deg); } }
+@keyframes pg-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+
+.anim-screen-in { animation: pg-screen-in var(--dur-screen) var(--ease-out) both; }
+.anim-fade-in { animation: pg-fade-in var(--dur-ui) var(--ease-out) both; }
+.anim-pop { animation: pg-pop var(--dur-reveal) var(--ease-pop) both; }
+.anim-shake { animation: pg-shake var(--dur-reveal) var(--ease-out); }
+.anim-flip { animation: pg-flip var(--dur-reveal) var(--ease-out) both; backface-visibility: hidden; }
+.anim-cup-lift { animation: pg-cup-lift var(--dur-reveal) var(--ease-in) forwards; transform-origin: 50% 100%; }
+.anim-tumble { animation: pg-tumble calc(var(--dur-reveal) + var(--dur-ui)) var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+.anim-bump { animation: pg-bump var(--dur-ui) var(--ease-pop); }
+.anim-slide-up { animation: pg-slide-up var(--dur-screen) var(--ease-out) both; }
+.anim-draw-in { animation: pg-draw-in var(--dur-ui) var(--ease-out) both; transform-box: fill-box; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.anim-bob { animation: pg-bob calc(var(--dur-celebrate) * 3) var(--ease-out) 2; }
+.mascot .m-arm-r { transform-box: fill-box; transform-origin: 0% 100%; animation: pg-wave var(--dur-celebrate) var(--ease-out) 2; }
+
+/* Confetti layer (kit confetti()): pieces fall once, then the layer removes itself. */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: var(--z-toast); }
+.confetti-piece { position: absolute; top: 0; width: var(--sp-3); height: var(--sp-3); opacity: 0;
+  animation: pg-confetti calc(var(--dur-celebrate) * 2.4) var(--ease-in) forwards; animation-delay: var(--delay, 0ms); }
+.confetti-badge { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-screen-in, .anim-fade-in, .anim-pop, .anim-shake, .anim-flip, .anim-tumble, .anim-bump, .anim-slide-up, .anim-bob, .anim-draw-in,
+  .mascot .m-arm-r { animation: none; }
+  /* A lifted cup must still end up out of the way: jump to the end state. */
+  .anim-cup-lift { animation: none; opacity: 0; }
+  .confetti-piece { display: none; }
+  .confetti-badge { display: flex; }
+}

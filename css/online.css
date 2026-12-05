@@ -1,0 +1,60 @@
+/* Online mode (src/ui/online/*): home card, lobby, share block, banners, setup wizard. Tokens only (STYLE §2). */
+.on-card { display: flex; flex-direction: column; gap: var(--sp-3); }
+.on-card-head { align-items: flex-start; flex-wrap: nowrap; gap: var(--sp-3); }
+.on-card-head h2 { margin: 0; }
+.on-card-head p { margin: var(--sp-1) 0 0; }
+.on-card-acts > button { min-height: var(--tap); }
+.on-card-foot a, .on-backend a { color: var(--c-primary); font-weight: var(--fw-bold); min-height: var(--tap-min); display: inline-flex; align-items: center; }
+.on-backend { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+
+.on-share input.share-link { width: 100%; font-size: var(--fs-sm); color: var(--c-muted); }
+.on-code { font-family: var(--font-num); font-size: var(--fs-xl); font-weight: var(--fw-black); letter-spacing: .18em; color: var(--c-primary); }
+.on-share .row > button { flex: 1 1 auto; min-height: var(--tap); }
+.on-status { font-weight: var(--fw-bold); }
+.on-players li { min-height: var(--tap-min); align-items: center; }
+.on-connecting { padding: var(--sp-6) 0; }
+.online-gone .card { align-items: center; }
+.online-gone .card > .ic { width: var(--ic-game); height: var(--ic-game); color: var(--c-muted); }
+
+/* Banners: body level (outside #app) so game screens keep them. */
+.on-banner-wrap { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-toast); display: flex; justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) 0; pointer-events: none; }
+.on-banner { pointer-events: auto; display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  max-width: var(--content-phone); width: 100%; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md);
+  background: var(--c-surface); color: var(--c-text); border: var(--bw-2) solid var(--c-primary); box-shadow: var(--shadow-sheet);
+  animation: on-drop var(--dur-ui) var(--ease-out); }
+.on-banner.warn { border-color: var(--c-warn); }
+.on-banner.warn .ic { color: var(--c-warn); }
+.on-banner > span { flex: 1 1 12em; font-weight: var(--fw-bold); }
+.on-banner > button { min-height: var(--tap-min); }
+body.has-banner #app { padding-top: calc(var(--on-banner-h, var(--tap-big)) + var(--sp-3)); }
+@keyframes on-drop { from { transform: translateY(calc(var(--sp-2) * -1)); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .on-banner { animation: none; } }
+
+/* Setup wizard */
+.on-steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.on-step { counter-increment: step; display: grid; grid-template-columns: var(--ic-game) 1fr; gap: var(--sp-3); align-items: start; position: relative; }
+.on-step::before { content: counter(step); position: absolute; top: calc(var(--sp-2) * -1); left: calc(var(--sp-2) * -1);
+  width: var(--ic); height: var(--ic); border-radius: var(--r-pill); background: var(--c-primary); color: var(--c-on-primary);
+  font-weight: var(--fw-black); font-size: var(--fs-xs); display: grid; place-items: center; }
+.on-step h3, .on-step p { margin: 0; }
+.on-step a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--sp-4);
+  border-radius: var(--r-pill); border: var(--bw-2) solid var(--c-primary); color: var(--c-primary); font-weight: var(--fw-bold); text-decoration: none; width: fit-content; }
+.on-art { width: var(--ic-game); height: var(--ic-game); fill: none; stroke: var(--c-text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.on-art .acc { stroke: var(--c-accent); }
+.on-art circle.acc { fill: var(--c-accent); stroke: none; }
+.on-step input[type=url] { width: 100%; }
+.on-codebox { width: 100%; font-family: ui-monospace, monospace; font-size: var(--fs-xs); background: var(--c-surface-2); color: var(--c-text);
+  border: var(--bw) solid var(--c-line); border-radius: var(--r-sm); padding: var(--sp-2); }
+.on-ok { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; color: var(--c-ok); font-weight: var(--fw-bold); }
+.on-ok:empty { display: none; }
+.on-redeploy h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0; }
+.online-help .help-sec h2 { display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-lg); }
+input[type=url] { min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-sm); border: var(--bw) solid var(--c-line);
+  background: var(--c-surface); color: var(--c-text); font: inherit; }
+
+/* Proof dice (online preview) */
+.od-last .dice { justify-content: center; }
+.od-total { font-size: var(--fs-lg); font-weight: var(--fw-black); margin: 0; }
+.od-hist li { min-height: var(--tap-min); align-items: center; }
+.od-vals { font-family: var(--font-num); font-weight: var(--fw-bold); }

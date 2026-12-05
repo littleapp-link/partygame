@@ -1,0 +1,79 @@
+/* Odd Brush Out (PG-14). Tokens only. Canvas styles live in css/canvas.css. */
+.fa-summary { margin: 0; font-weight: var(--fw-bold); }
+.fa-note { margin: 0; font-size: var(--fs-sm); }
+.fa-group > span { font-weight: var(--fw-bold); }
+.fa-set .chip[aria-checked="true"], .fa-set .chip[aria-pressed="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); background: var(--c-surface-2); }
+.fa-h { margin: 0; font-size: var(--fs-md); }
+.scr .hintline { margin: 0; font-size: var(--fs-sm); }
+
+/* role card: same frame and three lines for every role */
+.fa-secret .secret-body { display: block; font-size: inherit; -webkit-line-clamp: unset; overflow: visible; }
+.fa-card { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
+.fa-cat { font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.fa-big { margin: 0; font-size: clamp(var(--fs-xl), 10cqi, var(--fs-word)); font-weight: var(--fw-black); line-height: 1.1; overflow-wrap: anywhere; }
+
+/* draw turn */
+.fa-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.fa-draw .fa-board .cv-svg { border-color: var(--fa-seat, var(--c-primary)); border-width: calc(var(--bw-2) + var(--bw)); }
+.fa-badge { position: absolute; top: var(--sp-2); inset-inline-end: var(--sp-2); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6);
+  border-radius: var(--r-pill); background: var(--c-surface); border: var(--bw) solid var(--c-line); pointer-events: none; }
+.fa-badge .shape { width: var(--ic-sm); height: var(--ic-sm); }
+.fa-lap { position: absolute; inset-inline: 0; top: 0; margin: 0; padding: var(--sp-2); text-align: center; font-weight: var(--fw-black);
+  background: var(--c-primary); color: var(--c-on-primary); border-radius: var(--r-md) var(--r-md) 0 0; pointer-events: none; }
+.fa-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.fa-order { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.fa-order .chip { max-width: 100%; }
+.fa-order .chip.done { color: var(--c-muted); }
+.fa-draw .scr-main, .fa-end .scr-main, .fa-accuse .scr-main, .fa-point .scr-main, .fa-intro .scr-main { min-width: 0; }
+
+/* small public picture (vote, accusation) and gallery thumbs */
+.fa-small { --cv-max: calc(var(--tap-big) * 3.2); }
+.fa-thumb { --cv-max: calc(var(--tap-big) * 4); }
+
+/* pick grids (ballot, point, peek) */
+.fa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+@media (min-width: 600px) { .fa-ballot .fa-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fa-pick { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1); min-height: var(--tap-big); padding: 0 var(--sp-2);
+  min-width: 0; background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-md); color: var(--c-text); }
+.fa-pick .pill { min-width: 0; border: 0; background: none; padding: 0; }
+.fa-pick .fa-tick { visibility: hidden; flex: none; color: var(--c-primary); }
+.fa-pick[aria-checked="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); background: var(--c-surface-2); }
+.fa-pick[aria-checked="true"] .fa-tick { visibility: visible; }
+.fa-big-q { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-black); }
+.fa-count { margin: 0; min-height: calc(var(--fs-hero) * 2); font-size: calc(var(--fs-hero) * 2); font-weight: var(--fw-black); line-height: 1; text-align: center; font-family: var(--font-num); }
+
+/* accusation */
+.fa-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.fa-bars li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: var(--sp-2); }
+.fa-bars .pill { min-width: 0; max-width: 100%; }
+.fa-ticks { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.fa-tickmark { width: var(--sp-4); height: var(--sp-4); border-radius: var(--r-sm); background: var(--c-primary); }
+.fa-num { font-family: var(--font-num); font-size: var(--fs-xl); font-weight: var(--fw-black); min-width: var(--sp-6); text-align: end; }
+.fa-acc { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); padding: var(--sp-4); text-align: center;
+  background: var(--c-surface); border: var(--bw-2) solid var(--c-accent); border-radius: var(--r-lg); }
+.fa-face { display: flex; align-items: center; justify-content: center; min-height: calc(var(--tap-big) * 1.5); min-width: 60%;
+  padding: var(--sp-2) var(--sp-5); border: var(--bw) solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface-2); }
+.fa-glyph, .fa-verdict { font-size: var(--fs-hero); font-weight: var(--fw-black); line-height: 1.1; overflow-wrap: anywhere; }
+
+/* round end */
+.fa-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3); }
+.fa-word strong { font-size: var(--fs-xl); font-weight: var(--fw-black); overflow-wrap: anywhere; }
+.fa-guess, .fa-fake, .fa-points { margin: 0; overflow-wrap: anywhere; }
+.fa-fake { font-weight: var(--fw-bold); }
+.fa-ok, .fa-no { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.fa-ok { color: var(--c-ok); }
+.fa-no { color: var(--c-danger); }
+.fa-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.fa-leg { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--tap-min); max-width: 100%; padding: 0 var(--sp-2);
+  background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); color: var(--c-text); }
+.fa-leg .pill { min-width: 0; border: 0; background: none; padding: 0; }
+.fa-leg[aria-pressed="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); }
+.fa-tag { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.fa-tag .ic { width: var(--ic-sm); height: var(--ic-sm); }
+
+/* results gallery: 1 column on phones, 2 on tablets, 3 on desktop */
+.fa-gallery { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); }
+@media (min-width: 600px) { .fa-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .fa-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fa-art { margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.fa-art figcaption { display: flex; flex-direction: column; gap: var(--sp-1); text-align: center; overflow-wrap: anywhere; }

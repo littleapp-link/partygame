@@ -1,0 +1,58 @@
+/* Roll the Dice (PG-19, docs/design/screens/dice.md): roller chips, tray, roll list, cup. Tokens only. */
+.dc .dc-label { margin: 0; font-size: var(--fs-lg); }
+.dc-summary, .dc-hint { margin: 0; font-size: var(--fs-sm); }
+.dc-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dc-chips.many { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sp-8) * 2 - var(--sp-2)), 1fr)); }
+.dc-chips.many .chip { min-width: 0; padding: 0 var(--sp-2); gap: var(--sp-1); }
+.dc-chips .chip span { max-width: calc(var(--sp-8) * 2 + var(--sp-5)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dc-tray { display: grid; justify-items: center; align-content: center; gap: var(--sp-3); text-align: center;
+  min-height: calc(var(--die) * 2 + var(--sp-5) * 2); padding: var(--sp-5) var(--sp-4); margin-top: var(--sp-3);
+  background: var(--c-surface-2); border: var(--bw) solid var(--c-line); border-radius: var(--r-lg); overflow: hidden; }
+.dc-dice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); }
+.dc-ghost .die { opacity: var(--o-disabled); border-style: dashed; background: none; }
+.dc-total { margin: 0; display: flex; align-items: baseline; gap: var(--sp-2); color: var(--c-muted); }
+.dc-total strong { display: inline-block; color: var(--c-text); font-family: var(--font-num); font-size: var(--fs-hero); font-weight: var(--fw-black); line-height: 1; }
+.dc-spare { visibility: hidden; }
+.dc-tray:focus { outline: none; }
+.dc-tray:focus-visible { outline: var(--bw-2) solid var(--c-gold); }
+.dc-by { margin: 0; font-size: var(--fs-sm); color: var(--c-muted); }
+.dc-cupwrap { position: relative; }
+.dc-cup { position: absolute; inset: calc(-1 * var(--sp-2)); display: grid; place-items: center; color: var(--c-primary);
+  background: var(--c-surface-2); border-radius: var(--r-md); }
+.dc-cup .ic { width: 100%; height: 100%; }
+
+.dc-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dc-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-bottom: var(--bw) solid var(--c-line); }
+.dc-mini { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.dc-sum { margin-left: auto; font-family: var(--font-num); }
+.dc-hid { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--c-muted); font-size: var(--fs-sm); }
+.dc-lift { margin-left: auto; }
+.dc-keys { font-size: var(--fs-sm); }
+
+.dc-secret { display: grid; justify-items: center; gap: var(--sp-2); }
+.dc-ctotal { margin: 0; font-family: var(--font-num); font-size: var(--fs-lg); font-weight: var(--fw-black); }
+.dc-again { align-self: center; }
+
+/* Six dice wrap to two rows of three on phones (6 x --die does not fit at 360). */
+@media (max-width: 599px) { .dc-dice.n6 { max-width: calc(var(--die) * 3 + var(--sp-2) * 2); } }
+/* Table mode: a bigger tray read from across the table; projector size on desktop. */
+@media (min-width: 600px) {
+  .dc-tray { min-height: calc(var(--die) * 3 + var(--sp-5) * 2); }
+  .dc-tray .die { width: calc(var(--die) * 1.5); height: calc(var(--die) * 1.5); }
+  .dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 1.25); }
+}
+@media (min-width: 1024px) {
+  .dc-tray { min-height: calc(var(--die) * 4 + var(--sp-5) * 2); }
+  .dc-tray .die { width: calc(var(--die) * 2); height: calc(var(--die) * 2); }
+  .dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 1.5); }
+}
+
+/* Every other die tumbles the other way, so a throw looks thrown, not stamped. */
+@keyframes dc-tumble-b {
+  0% { opacity: 0; transform: translate(30%, -70%) rotate(220deg) scale(.7); }
+  60% { opacity: 1; transform: translate(-4%, 5%) rotate(-12deg) scale(1.05); }
+  80% { transform: translate(2%, 0) rotate(4deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .dc-dice .die.anim-tumble:nth-child(even) { animation-name: dc-tumble-b; } }

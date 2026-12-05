@@ -1,0 +1,220 @@
+/* Party Games design tokens: the ONLY place raw colours, sizes and timings live (docs/design/STYLE.md).
+   Components use var(--c-*), var(--sp-*), var(--fs-*), var(--r-*), var(--dur-*), var(--ease-*) only.
+   Palette: <html data-palette="jade|night|candy|arcade">, mode: data-theme="light|dark" or system. Default palette: jade (D-017). */
+:root {
+  /* spacing (4 px grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  /* type: fluid from 360 px phones to desktop; system fonts only (no web-font download, zh fonts are huge) */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --font-num: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem); --fs-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --fs-hero: clamp(2rem, 1.6rem + 2.4vw, 3.4rem); --fs-word: clamp(2.2rem, 1.6rem + 3.5vw, 4.5rem);
+  --lh: 1.45; --fw-regular: 400; --fw-bold: 700; --fw-black: 800;
+  /* shape */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --tap: 48px; --tap-min: 44px; --tap-big: 64px;
+  /* layout */
+  --content-phone: 560px; --content-tablet: 820px; --content-desktop: 1120px;
+  --z-base: 0; --z-sticky: 10; --z-curtain: 50; --z-toast: 60;
+  --side-w: 320px; --sheet-max: 560px; --tile-min: 260px;
+  /* lines, focus, icons, elevation (component tokens, PG-18) */
+  --bw: 1px; --bw-2: 2px; --focus-w: 3px;
+  --ic: 24px; --ic-sm: 20px; --ic-game: 48px; --die: 52px; --die-sm: 40px; --peg: 22px; --ring: 56px;
+  --o-disabled: .45; --press: .96; --c-scrim: rgb(0 0 0 / .55);
+  --shadow-sheet: 0 -8px 32px rgb(0 0 0 / .18);
+  --z-sheet: 55;
+  /* drawing (K5): identical in every palette and theme so a drawing looks the same on every device.
+     --ink-0 = eraser = paper; --ink-1..11 all >= 3.8:1 on --c-paper. */
+  --c-paper: #FFFDF7; --ink-0: #FFFDF7;
+  --ink-1: #1B1B1B; --ink-2: #6B6B6B; --ink-3: #C62828; --ink-4: #D55E00; --ink-5: #9A7000; --ink-6: #2E7D32;
+  --ink-7: #00796B; --ink-8: #1565C0; --ink-9: #6A1B9A; --ink-10: #C2185B; --ink-11: #6D4C41;
+  --secret-h: calc(var(--tap-big) * 3);
+  /* palette swatches for the settings picker (light values of each palette: bg, primary, accent, gold) */
+  --sw-jade-bg: #F7F3EA; --sw-jade-1: #0F7B5F; --sw-jade-2: #C8372D; --sw-jade-3: #B8860B;
+  --sw-night-bg: #0D0B1A; --sw-night-1: #FF3EA5; --sw-night-2: #22E3F0; --sw-night-3: #FFC23D;
+  --sw-candy-bg: #FFF8F0; --sw-candy-1: #C9245F; --sw-candy-2: #1F6FD6; --sw-candy-3: #A86A00;
+  --sw-arcade-bg: #10122B; --sw-arcade-1: #8C7BFF; --sw-arcade-2: #3DF5B0; --sw-arcade-3: #FFC94D;
+  /* motion: transform/opacity only; reduced-motion zeroes these */
+  --dur-tap: 90ms; --dur-ui: 180ms; --dur-screen: 260ms; --dur-reveal: 420ms; --dur-celebrate: 900ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1); --ease-pop: cubic-bezier(.34,1.56,.64,1); --ease-in: cubic-bezier(.4,0,1,1);
+  /* player / peg colours: Okabe-Ito (colour-blind safe), ALWAYS paired with a shape or label */
+  --pc-1: #E69F00; --pc-2: #56B4E9; --pc-3: #009E73; --pc-4: #F0E442; --pc-5: #0072B2; --pc-6: #D55E00; --pc-7: #CC79A7; --pc-8: #6B6B6B;
+  /* seats 9-10 (K4): Tol wine + indigo, distinct in lightness from --pc-1..8; still always paired with shape 9-10 (▼, moon) */
+  --pc-9: #882255; --pc-10: #332288;
+  /* status */
+  --c-ok: #1B7F4B; --c-danger: #B3261E; --c-warn: #8A5A00;
+}
+/* Jade Table 翡翠 */
+:root[data-palette="jade"], :root:not([data-palette]) {
+  --c-bg: #F7F3EA;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #EFE9DC;
+  --c-text: #1B2420;
+  --c-muted: #56615B;
+  --c-line: #D9D1C0;
+  --c-primary: #0F7B5F;
+  --c-on-primary: #FFFFFF;
+  --c-accent: #C8372D;
+  --c-on-accent: #FFFFFF;
+  --c-gold: #B8860B;
+}
+:root[data-palette="jade"][data-theme="dark"][data-theme="dark"], :root:not([data-palette])[data-theme="dark"][data-theme="dark"] {
+  --c-bg: #0E1714;
+  --c-surface: #16221E;
+  --c-surface-2: #1E2E28;
+  --c-text: #EEF3EF;
+  --c-muted: #A3B3AB;
+  --c-line: #2C3F37;
+  --c-primary: #35C29A;
+  --c-on-primary: #06140F;
+  --c-accent: #FF6B5E;
+  --c-on-accent: #1A0503;
+  --c-gold: #F2C14E;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="jade"]:not([data-theme="light"]):not([data-theme="light"]), :root:not([data-palette]):not([data-theme="light"]):not([data-theme="light"]) {
+    --c-bg: #0E1714;
+    --c-surface: #16221E;
+    --c-surface-2: #1E2E28;
+    --c-text: #EEF3EF;
+    --c-muted: #A3B3AB;
+    --c-line: #2C3F37;
+    --c-primary: #35C29A;
+    --c-on-primary: #06140F;
+    --c-accent: #FF6B5E;
+    --c-on-accent: #1A0503;
+    --c-gold: #F2C14E;
+  }
+}
+/* Night Market 夜市 */
+:root[data-palette="night"] {
+  --c-bg: #FBF8FF;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F1ECFF;
+  --c-text: #17142B;
+  --c-muted: #5C577A;
+  --c-line: #DDD6F3;
+  --c-primary: #C2187A;
+  --c-on-primary: #FFFFFF;
+  --c-accent: #00838F;
+  --c-on-accent: #FFFFFF;
+  --c-gold: #A86A00;
+}
+:root[data-palette="night"][data-theme="dark"][data-theme="dark"] {
+  --c-bg: #0D0B1A;
+  --c-surface: #171430;
+  --c-surface-2: #221D45;
+  --c-text: #F4F1FF;
+  --c-muted: #ABA5CC;
+  --c-line: #332C63;
+  --c-primary: #FF3EA5;
+  --c-on-primary: #1A0010;
+  --c-accent: #22E3F0;
+  --c-on-accent: #001A1C;
+  --c-gold: #FFC23D;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="night"]:not([data-theme="light"]):not([data-theme="light"]) {
+    --c-bg: #0D0B1A;
+    --c-surface: #171430;
+    --c-surface-2: #221D45;
+    --c-text: #F4F1FF;
+    --c-muted: #ABA5CC;
+    --c-line: #332C63;
+    --c-primary: #FF3EA5;
+    --c-on-primary: #1A0010;
+    --c-accent: #22E3F0;
+    --c-on-accent: #001A1C;
+    --c-gold: #FFC23D;
+  }
+}
+/* Candy Pop 糖果 */
+:root[data-palette="candy"] {
+  --c-bg: #FFF8F0;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #FFEFE3;
+  --c-text: #2A1E2E;
+  --c-muted: #6B5A6E;
+  --c-line: #F0DCCD;
+  --c-primary: #C9245F;
+  --c-on-primary: #FFFFFF;
+  --c-accent: #1F6FD6;
+  --c-on-accent: #FFFFFF;
+  --c-gold: #A86A00;
+}
+:root[data-palette="candy"][data-theme="dark"] {
+  --c-bg: #1E1622;
+  --c-surface: #2A1F30;
+  --c-surface-2: #35283C;
+  --c-text: #FFF3F8;
+  --c-muted: #C7B3C9;
+  --c-line: #46354E;
+  --c-primary: #FF7AAE;
+  --c-on-primary: #2A0716;
+  --c-accent: #6FB1FF;
+  --c-on-accent: #04182E;
+  --c-gold: #FFC94D;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="candy"]:not([data-theme="light"]) {
+    --c-bg: #1E1622;
+    --c-surface: #2A1F30;
+    --c-surface-2: #35283C;
+    --c-text: #FFF3F8;
+    --c-muted: #C7B3C9;
+    --c-line: #46354E;
+    --c-primary: #FF7AAE;
+    --c-on-primary: #2A0716;
+    --c-accent: #6FB1FF;
+    --c-on-accent: #04182E;
+    --c-gold: #FFC94D;
+  }
+}
+/* Midnight Arcade 機舖 */
+:root[data-palette="arcade"] {
+  --c-bg: #F4F5FF;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #E9EBFF;
+  --c-text: #161838;
+  --c-muted: #565B8A;
+  --c-line: #D6D9F5;
+  --c-primary: #5B3DF5;
+  --c-on-primary: #FFFFFF;
+  --c-accent: #0B7F5B;
+  --c-on-accent: #FFFFFF;
+  --c-gold: #A86A00;
+}
+:root[data-palette="arcade"][data-theme="dark"] {
+  --c-bg: #10122B;
+  --c-surface: #1A1D40;
+  --c-surface-2: #242858;
+  --c-text: #EEF0FF;
+  --c-muted: #A6ABDA;
+  --c-line: #343A78;
+  --c-primary: #8C7BFF;
+  --c-on-primary: #0E0B2E;
+  --c-accent: #3DF5B0;
+  --c-on-accent: #022417;
+  --c-gold: #FFC94D;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="arcade"]:not([data-theme="light"]) {
+    --c-bg: #10122B;
+    --c-surface: #1A1D40;
+    --c-surface-2: #242858;
+    --c-text: #EEF0FF;
+    --c-muted: #A6ABDA;
+    --c-line: #343A78;
+    --c-primary: #8C7BFF;
+    --c-on-primary: #0E0B2E;
+    --c-accent: #3DF5B0;
+    --c-on-accent: #022417;
+    --c-gold: #FFC94D;
+  }
+}
+:root[data-theme="dark"] { --c-ok: #6FDBA0; --c-danger: #FF8A80; --c-warn: #FFC94D; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-ok: #6FDBA0; --c-danger: #FF8A80; --c-warn: #FFC94D; } }
+@media (prefers-reduced-motion: reduce) {
+  :root { --press: 1; --dur-tap: 0.01ms; --dur-ui: 0.01ms; --dur-screen: 0.01ms; --dur-reveal: 0.01ms; --dur-celebrate: 0.01ms; }
+}

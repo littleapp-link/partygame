@@ -1,0 +1,51 @@
+import { CARDS } from "../../content/forfeit.js";
+import { parseLimits } from "../../kit/consent-logic.js";
+import { draw, face, initLimits, isSeat, poolIds, twoSeats } from "../../kit/rules-common.js";
+function init(settings, players, _ctx) {
+    return { players: twoSeats(players), limits: initLimits(settings), phase: 'pick', loser: null, cardId: null, deck: [], last: null };
+}
+function deal(s, ctx) {
+    const r = draw(s.deck, poolIds(CARDS, s.limits, 'forfeit'), ctx.rng, s.last);
+    return { ...s, phase: 'card', cardId: r.id, deck: r.bag, last: r.id };
+}
+function reduce(s, env, ctx) {
+    const { from, action } = env;
+    if (s.phase === 'ended' || !isSeat(s.players, from))
+        return s;
+    switch (action.type) {
+        case 'end':
+            return { ...s, phase: 'ended', loser: null, cardId: null };
+        case 'setLimits': {
+            const limits = env.asHost === true ? parseLimits(action) : null;
+            if (!limits)
+                return s;
+            const next = { ...s, limits, deck: [] };
+            const pool = poolIds(CARDS, limits, 'forfeit');
+            if (s.phase === 'card' && !(s.cardId && pool.includes(s.cardId)))
+                return deal(next, ctx);
+            return { ...next, last: s.last && pool.includes(s.last) ? s.last : null };
+        }
+        case 'lost':
+            return s.phase === 'pick' && isSeat(s.players, action.loser) ? deal({ ...s, loser: action.loser }, ctx) : s;
+        case 'skip':
+            return s.phase === 'card' ? deal(s, ctx) : s;
+        case 'done':
+            return s.phase === 'card' ? { ...s, phase: 'pick', loser: null, cardId: null } : s;
+        default:
+            return s;
+    }
+}
+function viewFor(s, playerId) {
+    if (!isSeat(s.players, playerId))
+        throw new Error('Unknown player');
+    return { phase: s.phase, players: s.players, loser: s.loser, card: s.cardId ? face(CARDS, s.cardId) : null };
+}
+export const forfeit = {
+    id: 'forfeit',
+    minPlayers: 2,
+    maxPlayers: 2,
+    meta: { titleKey: 'couples.forfeit.title', descriptionKey: 'couples.forfeit.description', modes: { local: true, online: false } },
+    init,
+    reduce,
+    viewFor,
+};

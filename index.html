@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1714" media="(prefers-color-scheme: dark)">
+  <title>Party Games</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Pre-paint prefs (no flash): same keys as src/ui/prefs.ts. jade = no data-palette attribute (D-017). -->
+  <script>try{var d=document.documentElement,s=localStorage,p=s.getItem('pg.palette'),t=s.getItem('pg.theme'),l=s.getItem('pg.lang');if(/^(night|candy|arcade)$/.test(p))d.setAttribute('data-palette',p);if(t=='light'||t=='dark')d.setAttribute('data-theme',t);if(l=='zh-Hant'||(!l&&/^zh/i.test(navigator.language)))d.lang='zh-Hant-HK'}catch(e){}</script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F7B5F'/%3E%3Ccircle cx='11' cy='14' r='3.5' fill='white'/%3E%3Ccircle cx='21' cy='14' r='3.5' fill='white'/%3E%3Cpath d='M12 21q4 4 8 0' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="modulepreload" href="js/ui/main.js">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>Party Games needs JavaScript.</noscript>
+  <script type="module" src="js/ui/main.js"></script>
+</body>
+</html>
