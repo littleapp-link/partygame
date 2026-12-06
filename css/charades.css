@@ -1,0 +1,114 @@
+/* Act It Out (PG-10). Tokens only. */
+.ch-hist > summary { min-height: var(--tap-min); line-height: var(--tap-min); cursor: pointer; }
+.ch-set .ch-summary { margin: 0; font-weight: var(--fw-bold); }
+.ch-note { margin: 0; font-size: var(--fs-sm); }
+.ch-note:empty { display: none; }
+.ch-label, .ch-h { font-weight: var(--fw-bold); margin: 0; font-size: var(--fs-md); }
+.ch-set .chip[aria-checked="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); background: var(--c-surface-2); }
+.ch-set .chip[aria-checked="true"]::before { content: ""; width: var(--sp-2); height: var(--sp-2); border-radius: var(--r-pill); background: var(--c-primary); }
+.ch-lists { display: grid; gap: var(--sp-3); }
+.ch-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.ch-list .chip { max-width: 100%; }
+.ch-team { display: inline-flex; align-items: center; gap: var(--sp-1); font-weight: var(--fw-bold); }
+.ch-team .shape { width: var(--ic-sm); height: var(--ic-sm); fill: currentColor; }
+
+/* turn ready */
+.ch-band { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md);
+  border-inline-start: calc(var(--bw-2) * 3) solid var(--team); background: var(--c-surface-2); font-size: var(--fs-lg); }
+.ch-who .pill { font-size: var(--fs-hero); font-weight: var(--fw-black); max-width: 100%; }
+.ch-art { display: grid; place-items: center; color: var(--c-primary); }
+.ch-art .ic { width: calc(var(--ic-game) * 3); height: calc(var(--ic-game) * 3); }
+.ch-inst { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-bold); }
+.ch-tilts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ch-tilts li { display: flex; align-items: center; gap: var(--sp-2); }
+.ch-scores { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ch-scores li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-width: 0; }
+.ch-scores .pill { min-width: 0; }
+.ch-num { font-family: var(--font-num); font-weight: var(--fw-black); font-size: var(--fs-lg); }
+
+/* countdown + time's up: curtain wash */
+.ch-count, .ch-up { position: fixed; inset: 0; z-index: var(--z-curtain); display: grid; place-items: center; background: var(--c-primary); color: var(--c-on-primary); }
+.ch-count .ch-x { position: absolute; top: var(--sp-3); inset-inline-end: var(--sp-3); color: var(--c-on-primary); }
+.ch-cnum, .ch-upmsg { font-size: calc(var(--fs-hero) * 2); font-weight: var(--fw-black); margin: 0; text-align: center; padding: var(--sp-4); }
+.ch-upmsg { font-size: var(--fs-hero); }
+.ch-upmsg:focus { outline: none; }
+
+/* play */
+.ch-play { display: flex; flex-direction: column; gap: var(--sp-3); flex: 1; width: 100%; margin-inline: auto; max-width: var(--content-phone); min-height: 0; }
+.ch-head { display: flex; align-items: center; gap: var(--sp-2); }
+.ch-me { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); }
+.ch-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-bold); }
+.ch-counts { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.ch-counts .ic { width: var(--ic-sm); height: var(--ic-sm); }
+.ch-card { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
+.ch-word { margin: 0; font-size: var(--fs-word); font-weight: var(--fw-black); line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.ch-word.long { font-size: var(--fs-hero); }
+.ch-word:focus { outline: none; }
+.ch-act .secret-body .ch-word { font-size: inherit; }
+.ch-main { display: flex; flex-direction: column; gap: var(--sp-3); flex: 1; }
+.ch-undo { align-self: center; }
+.ch-keys { margin: 0; text-align: center; }
+.ch-bar { flex-direction: row; }
+.ch-bar > button { flex: 1; min-width: 0; }
+
+/* forehead: the whole screen is the card, halves are the tap zones */
+.ch-fore { max-width: none; }
+.ch-field { position: relative; flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(var(--tap-big) * 5); }
+.ch-zone { height: 100%; border-radius: var(--r-lg); border: var(--bw) dashed var(--c-line); background: transparent; color: var(--c-muted);
+  display: flex; align-items: flex-end; padding: var(--sp-3); gap: var(--sp-1); }
+.ch-zone.primary { background: transparent; color: var(--c-muted); }
+.ch-zpass { justify-content: flex-start; }
+.ch-zok { justify-content: flex-end; flex-direction: row-reverse; }
+.ch-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--sp-4) var(--sp-6); pointer-events: none; }
+.ch-stage .ch-word { font-size: calc(var(--fs-word) * 1.4); }
+.ch-stage .ch-word.long { font-size: var(--fs-hero); }
+.ch-cover { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); pointer-events: auto; background: var(--c-surface-2);
+  padding: var(--sp-4); border-radius: var(--r-lg); }
+
+/* card hit (signature): full wash with icon + word; reduced motion: a band */
+.ch-hit { position: fixed; inset: 0; z-index: var(--z-curtain); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--sp-2); font-size: var(--fs-hero); font-weight: var(--fw-black); opacity: .9; pointer-events: none; color: var(--c-on-primary);
+  animation: pg-fade-in var(--dur-ui) var(--ease-out) both; }
+.ch-hit .ic { width: calc(var(--ic-game) * 3); height: calc(var(--ic-game) * 3); }
+.ch-hit-correct { background: var(--c-ok); }
+.ch-hit-pass { background: var(--c-warn); color: var(--c-text); }
+@media (prefers-reduced-motion: reduce) {
+  .ch-hit { inset: 0 0 auto 0; flex-direction: row; min-height: var(--sp-4); padding: var(--sp-1); font-size: var(--fs-md); opacity: 1; }
+  .ch-hit .ic { width: var(--ic); height: var(--ic); }
+  .ch-fill { transition: none !important; }
+}
+
+/* recap + results history */
+.ch-gain { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-black); }
+.ch-gain:focus { outline: none; }
+.ch-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ch-rows li { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); border-bottom: var(--bw) solid var(--c-line); }
+.ch-rows li.ok .ic { color: var(--c-ok); }
+.ch-rows li.passed { color: var(--c-muted); }
+.ch-text { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-lg); }
+.ch-assigned { background: none; border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); min-height: var(--tap-min); padding: 0 var(--sp-1); max-width: 50%; }
+.ch-assigned .pill { border: 0; max-width: 100%; }
+.ch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.ch-pick { display: flex; align-items: center; min-height: var(--tap-big); padding: 0 var(--sp-2); min-width: 0; background: var(--c-surface);
+  border: var(--bw) solid var(--c-line); border-radius: var(--r-md); color: var(--c-text); }
+.ch-pick[aria-pressed="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); }
+.ch-pick .pill { min-width: 0; max-width: 100%; border: 0; }
+.ch-hist { display: grid; gap: var(--sp-3); }
+
+/* scoreboard bars */
+.ch-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.ch-bars li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; gap: var(--sp-2); min-height: var(--tap-min); }
+.ch-lead { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
+.ch-lead .pill { min-width: 0; }
+.ch-lead .ic { color: var(--c-gold); flex: none; }
+.ch-track { height: var(--sp-5); border-radius: var(--r-pill); background: var(--c-surface-2); overflow: hidden; }
+.ch-fill { display: block; height: 100%; background: var(--team); transform-origin: left; transition: transform var(--dur-reveal) var(--ease-out); }
+[dir="rtl"] .ch-fill { transform-origin: right; }
+@media (min-width: 1024px) {
+  .ch-bars li { min-height: var(--tap-big); }
+  .ch-bars .ch-num { font-size: var(--fs-hero); }
+}
+@media (max-height: 499px) {
+  .ch-field { min-height: 0; }
+  .ch-stage .ch-word { font-size: var(--fs-word); }
+}

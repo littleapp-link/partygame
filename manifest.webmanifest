@@ -1,0 +1,16 @@
+{
+  "name": "Party Games",
+  "short_name": "Party Games",
+  "description": "Free party games. No install.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0F7B5F",
+  "background_color": "#F7F3EA",
+  "icons": [
+    { "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "app-icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
