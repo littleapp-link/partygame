@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- Party Games app icon: Pip the die mascot (original art, jade palette tokens). -->
+<rect width="120" height="120" rx="26" fill="#F7F3EA"/>
+<g transform="translate(60 63) scale(.8) translate(-60 -66)">
+<ellipse cx="60" cy="113" rx="32" ry="4.5" fill="#D9D1C0"/>
+<rect x="38" y="96" width="16" height="15" rx="7" fill="#C8372D"/><rect x="66" y="96" width="16" height="15" rx="7" fill="#C8372D"/>
+<rect x="18" y="22" width="84" height="80" rx="26" fill="#0F7B5F"/>
+<rect x="32" y="29" width="56" height="7" rx="3.5" fill="#FFF" opacity=".22"/>
+<circle cx="60" cy="46" r="5" fill="#B8860B"/>
+<circle cx="36" cy="78" r="5.5" fill="#B8860B" opacity=".75"/><circle cx="84" cy="78" r="5.5" fill="#B8860B" opacity=".75"/>
+<circle cx="44" cy="64" r="9.5" fill="#FFF"/><circle cx="76" cy="64" r="9.5" fill="#FFF"/>
+<circle cx="46" cy="66" r="4.5" fill="#0F7B5F"/><circle cx="78" cy="66" r="4.5" fill="#0F7B5F"/>
+<path d="M51 82q9 8 18 0" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+</g></svg>

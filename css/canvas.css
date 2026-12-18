@@ -1,0 +1,18 @@
+/* Shared drawing surface (src/ui/kit/canvas.ts, docs/design/shell.md "Canvas"). Tokens only. */
+.cv { position: relative; width: 100%; max-width: var(--cv-max, min(calc(var(--tap-big) * 10), max(calc(var(--tap-big) * 3), calc(100dvh - var(--tap-big) * 4))));
+  aspect-ratio: 1; margin-inline: auto; flex: none; }
+.cv-svg { display: block; width: 100%; height: 100%; box-sizing: border-box; border-width: var(--bw-2); user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.cv-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--dur-ui) var(--ease-out); }
+.cv-svg path.cv-dim { opacity: .25; }
+.cv.cv-on .cv-svg { cursor: crosshair; }
+/* Tool rows */
+.cv-tools { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.cv-tool { display: grid; place-items: center; min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; background: var(--c-surface);
+  border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); color: var(--c-text); }
+.cv-tool[aria-checked="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); }
+.cv-sw { width: var(--sp-6); height: var(--sp-6); border-radius: var(--r-pill); border: var(--bw) solid var(--c-line); }
+.cv-eraser { border-style: dashed; border-color: var(--c-muted); }
+.cv-wsw { width: var(--sp-6); height: var(--sp-6); }
+.cv-wsw path { fill: none; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .cv-svg path { transition: none; } }

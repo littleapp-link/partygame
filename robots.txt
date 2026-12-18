@@ -1,0 +1,21 @@
+User-agent: *
+Disallow: /js/couples/
+Disallow: /couples/
+
+User-agent: Googlebot
+Disallow: /js/couples/
+Disallow: /couples/
+
+User-agent: Mediapartners-Google
+Disallow: /js/couples/
+Disallow: /couples/
+
+User-agent: AdsBot-Google
+Disallow: /js/couples/
+Disallow: /couples/
+
+User-agent: Googlebot-Image
+Disallow: /js/couples/
+Disallow: /couples/
+
+Sitemap: https://partygame.littleapp.link/sitemap.xml

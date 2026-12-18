@@ -1,0 +1,124 @@
+/* Roll the Dice (PG-19, docs/design/screens/dice.md): roller chips, tray, roll list, cup. Tokens only. */
+.dc .dc-label { margin: 0; font-size: var(--fs-lg); }
+.dc-summary, .dc-hint { margin: 0; font-size: var(--fs-sm); }
+.dc-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dc-chips.many { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sp-8) * 2 - var(--sp-2)), 1fr)); }
+.dc-chips.many .chip { min-width: 0; padding: 0 var(--sp-2); gap: var(--sp-1); }
+.dc-chips .chip span { max-width: calc(var(--sp-8) * 2 + var(--sp-5)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dc-tray { display: grid; justify-items: center; align-content: center; gap: var(--sp-3); text-align: center;
+  min-height: calc(var(--die) * 2 + var(--sp-5) * 2); padding: var(--sp-5) var(--sp-4); margin-top: var(--sp-3);
+  background: var(--c-surface-2); border: var(--bw) solid var(--c-line); border-radius: var(--r-lg); overflow: hidden; }
+.dc-dice { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); }
+.dc-ghost .die { opacity: var(--o-disabled); border-style: dashed; background: none; }
+.dc-total { margin: 0; display: flex; align-items: baseline; gap: var(--sp-2); color: var(--c-muted); }
+.dc-total strong { display: inline-block; color: var(--c-text); font-family: var(--font-num); font-size: var(--fs-hero); font-weight: var(--fw-black); line-height: 1; }
+.dc-spare { visibility: hidden; }
+.dc-tray:focus { outline: none; }
+.dc-tray:focus-visible { outline: var(--bw-2) solid var(--c-gold); }
+.dc-by { margin: 0; font-size: var(--fs-sm); color: var(--c-muted); }
+.dc-cupwrap { position: relative; }
+.dc-cup { position: absolute; inset: calc(-1 * var(--sp-2)); display: grid; place-items: center; color: var(--c-on-game);
+  background: var(--g-dice); border-radius: var(--r-md); }
+.dc-cup .ic { width: 100%; height: 100%; }
+
+.dc-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dc-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; border-bottom: var(--bw) solid var(--c-line); }
+.dc-mini { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.dc-sum { margin-left: auto; font-family: var(--font-num); }
+.dc-hid { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--c-muted); font-size: var(--fs-sm); }
+.dc-lift { margin-left: auto; }
+.dc-keys { font-size: var(--fs-sm); }
+
+.dc-secret { display: grid; justify-items: center; gap: var(--sp-2); }
+.dc-again { align-self: center; }
+
+/* Six dice wrap to two rows of three on phones (6 x --die does not fit at 360). */
+@media (max-width: 599px) { .dc-dice.n6 { max-width: calc(var(--die) * 3 + var(--sp-2) * 2); } }
+/* Table mode: a bigger tray read from across the table; projector size on desktop. */
+@media (min-width: 600px) {
+  .dc-tray { min-height: calc(var(--die) * 3 + var(--sp-5) * 2); }
+  .dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 1.25); }
+}
+@media (min-width: 1024px) {
+  .dc-tray { min-height: calc(var(--die) * 4 + var(--sp-5) * 2); }
+  .dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 1.5); }
+}
+
+/* Tablet / desktop (PG-60): dice sized by tray width (container units), about 3 x --die (156 px) at 1440, never overlapping. */
+@media (min-width: 600px) {
+  .dc-tray { container-type: inline-size; }
+  .dc-dice { --n: 1; flex-wrap: nowrap; } .dc-dice.n2 { --n: 2; } .dc-dice.n3 { --n: 3; } .dc-dice.n4 { --n: 4; } .dc-dice.n5 { --n: 5; } .dc-dice.n6 { --n: 6; }
+  .dc-tray .die { --dz: max(var(--die), min(calc(var(--die) * 3), calc((100cqi - var(--sp-3) * var(--n)) / var(--n))));
+    width: var(--dz); height: var(--dz); flex: none; }
+  .dc-tray .dc-dice { gap: var(--sp-3); }
+}
+/* Every other die tumbles the other way, so a throw looks thrown, not stamped. */
+@keyframes dc-tumble-b {
+  0% { opacity: 0; transform: translate(30%, -70%) rotate(220deg) scale(.7); }
+  60% { opacity: 1; transform: translate(-4%, 5%) rotate(-12deg) scale(1.05); }
+  80% { transform: translate(2%, 0) rotate(4deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .dc-dice .die.anim-tumble:nth-child(even) { animation-name: dc-tumble-b; } }
+
+/* Juice (juice-pass): bigger dice on phones, a felt tray tinted with the game hue, doubles badge + gold ring. */
+@media (max-width: 599px) { .dc-tray .die { width: min(22vw, calc(var(--die) * 2)); height: min(22vw, calc(var(--die) * 2)); } .dc-dice.n6 { max-width: calc(min(22vw, calc(var(--die) * 2)) * 3 + var(--sp-2) * 2); } }
+/* Coloured felt tray in the game hue (PG-60), all sizes: white dice on hue, text in --c-on-game. */
+.dc-tray { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--g-dice) 82%, var(--c-surface)), var(--g-dice) 70%);
+  border-color: var(--g-dice); color: var(--c-on-game); }
+.dc-tray .die { background: var(--c-surface); color: var(--c-text); border-color: color-mix(in srgb, var(--g-dice) 60%, var(--c-text)); }
+.dc-tray .dc-total, .dc-tray .dc-by { color: var(--c-on-game); }
+.dc-tray .dc-total strong { color: var(--c-on-game); }
+.dc-tray .dc-ghost .die { background: none; border-color: var(--c-on-game); }
+.dc-tray .dc-by.muted { color: var(--c-on-game); }
+.dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 1.5); }
+@media (min-width: 600px) { .dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 2); } .dc-tray { min-height: 50dvh; } }
+@media (min-width: 1024px) { .dc-tray .dc-total strong { font-size: calc(var(--fs-hero) * 2.5); } .dc-tray { min-height: 60dvh; } }
+.dc-shake { margin: var(--sp-2) 0 0; display: flex; align-items: center; justify-content: center; gap: var(--sp-2); color: var(--c-muted); font-size: var(--fs-sm); }
+.dc-shake .ic { width: var(--ic-sm); height: var(--ic-sm); }
+.dc-same .die { outline: var(--bw-2) solid var(--c-gold); outline-offset: 2px; }
+.dc-badge { margin: 0; padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); background: var(--c-surface); color: var(--c-text); border: var(--bw-2) solid var(--c-gold); font-weight: var(--fw-black); }
+
+/* PG-62 RD1-RD2: the private cup is the same felt tray: game-hue card, dice sized by card width (about 120 px at
+   desktop), big total. The covered state keeps the neutral dashed cover. */
+.secret-card.dc-cupcard { height: auto; min-height: max(var(--secret-h), calc(100dvh - var(--tap-big) * 5.4)); }
+/* PG-63 RD: earlier totals strip and the cup lift inside the private card. */
+.dc-earlier { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--sp-2); color: var(--c-on-game); font-size: var(--fs-sm); }
+.dc-pip { min-width: var(--sp-6); padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-on-game) 18%, transparent); font-family: var(--font-num); font-weight: var(--fw-bold); }
+.dc-cupcard:not(.covered) { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--g-dice) 82%, var(--c-surface)), var(--g-dice) 70%);
+  border-color: var(--g-dice); color: var(--c-on-game); }
+.dc-cupcard .secret-body { display: block; width: 100%; font-size: var(--fs-md); -webkit-line-clamp: unset; overflow: visible; }
+.dc-cupcard .secret-caption { color: var(--c-on-game); }
+.dc-cupcard .dc-secret { gap: var(--sp-3); }
+.dc-cupcard .die { background: var(--c-surface); color: var(--c-text); border-color: color-mix(in srgb, var(--g-dice) 60%, var(--c-text)); }
+.dc-cupcard .dc-total { justify-content: center; color: var(--c-on-game); }
+.dc-cupcard .dc-total strong { color: var(--c-on-game); font-size: calc(var(--fs-hero) * 1.25); }
+@media (max-width: 599px) {
+  .dc-cupcard .dc-total strong { font-size: calc(var(--fs-hero) * 2); }
+  .dc-cupcard .die { width: min(20vw, calc(var(--die) * 2)); height: min(20vw, calc(var(--die) * 2)); }
+  .dc-cupcard .dc-dice.n6 { max-width: calc(min(20vw, calc(var(--die) * 2)) * 3 + var(--sp-2) * 2); }
+}
+@media (min-width: 600px) {
+  .dc-cupcard .dc-dice { --n: 1; flex-wrap: nowrap; gap: var(--sp-3); } .dc-cupcard .dc-dice.n2 { --n: 2; } .dc-cupcard .dc-dice.n3 { --n: 3; }
+  .dc-cupcard .dc-dice.n4 { --n: 4; } .dc-cupcard .dc-dice.n5 { --n: 5; } .dc-cupcard .dc-dice.n6 { --n: 6; }
+  .dc-cupcard .die { --dz: max(var(--die), min(calc(var(--die) * 2.3), calc((100cqi - var(--sp-5) * 2 - var(--sp-3) * var(--n)) / var(--n))));
+    width: var(--dz); height: var(--dz); flex: none; }
+  .dc-cupcard .dc-total strong { font-size: calc(var(--fs-hero) * 1.75); }
+  .secret-card.dc-cupcard { min-height: max(50dvh, calc(100dvh - var(--tap-big) * 5.4)); }
+}
+@media (min-width: 1024px) { .dc-cupcard .dc-total strong { font-size: calc(var(--fs-hero) * 2.25); } }
+
+/* PG-64 RD-a: tumble is ~360 ms (faces flicker until each die lands), then the total pops and the accent stamps in. */
+.dc-dice .die.anim-tumble { animation-duration: calc(var(--dur-reveal) * .85); }
+.dc-badge.lucky { background: var(--c-gold); color: var(--c-bg); }
+.dc-cupcard .dc-badge { justify-self: center; }
+/* PG-64 RD-b: tablet / desktop cup card grows to meet "Roll again" and the action bar (no beige gap), content stays centred. */
+@media (min-width: 600px) { .secret-card.dc-cupcard { min-height: max(50dvh, calc(100dvh - var(--tap-big) * 4.1)); } }
+/* PG-87: bolder "Doubles!" burst (visual only; sound stays off): big gold badge with two expanding rings. */
+.dc-badge { position: relative; font-size: var(--fs-xl); padding: var(--sp-2) var(--sp-5); background: var(--c-gold); color: var(--c-bg); border-color: var(--c-gold); }
+.dc-badge::before, .dc-badge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: var(--bw-2) solid var(--c-gold); pointer-events: none; opacity: 0; }
+.dc-badge.anim-stamp::before { animation: dc-ring calc(var(--dur-reveal) * 2) var(--ease-out, ease-out) var(--dur-tap) both; }
+.dc-badge.anim-stamp::after { animation: dc-ring calc(var(--dur-reveal) * 2) var(--ease-out, ease-out) calc(var(--dur-reveal) * .6) both; }
+@keyframes dc-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7, 2.1); } }
+@media (prefers-reduced-motion: reduce) { .dc-badge::before, .dc-badge::after { animation: none !important; } }
