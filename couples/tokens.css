@@ -1,0 +1,20 @@
+/* Couples-only palette "velvet" (D-031): deep wine, near-black, rose gold. Always dark, whatever the party palette or
+   light/dark setting says. Kept out of public/tokens.css so it is lazy and stripped by DEPLOY_COUPLES=0.
+   The doubled attribute outranks the party light/dark rules. Contrast: tests/couples-palette.test.ts. */
+:root[data-palette="velvet"][data-palette] {
+  color-scheme: dark;
+  --c-bg: #14070D;
+  --c-surface: #230C17;
+  --c-surface-2: #331222;
+  --c-text: #F8E9E6;
+  --c-muted: #C7A4A8;
+  --c-line: #5A2A3E;
+  --c-primary: #E8A598;
+  --c-on-primary: #2A0A10;
+  --c-accent: #EC6F8C;
+  --c-on-accent: #1E0309;
+  --c-gold: #E9C28A;
+  --c-ok: #8FD8A8;
+  --c-danger: #FF9A8F;
+  --c-warn: #FFC94D;
+}

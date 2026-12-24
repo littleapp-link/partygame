@@ -1,0 +1,20 @@
+/* Lazy shell extras (Phase 7): About / Privacy pages, the optional ad unit, the app update toast. Tokens only (STYLE §2). */
+.about-page .about-sec h2 { display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-lg); }
+.about-page .about-sec p { margin: 0; }
+.about-hero { display: flex; align-items: center; gap: var(--sp-4); }
+.about-hero .mascot { width: var(--tap-big); height: var(--tap-big); flex: none; }
+.about-name { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-black); }
+.about-version { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.about-page a { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--c-primary); font-weight: var(--fw-bold); }
+
+/* One manual ad unit: clearly separated from content, fixed reserved height (no layout shift), never next to buttons. */
+.ad-slot { margin-top: var(--sp-6); padding-top: var(--sp-3); border-top: var(--bw) solid var(--c-line); width: 100%; }
+.ad-label { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); color: var(--c-muted); text-align: center; }
+.ad-slot ins.adsbygoogle { display: block; min-height: calc(var(--tap-big) * 4); overflow: hidden; }
+
+/* Update toast sits at the top so it never covers the sticky action bar. */
+.pwa-toasts { top: max(var(--sp-4), env(safe-area-inset-top)); bottom: auto; }
+/* Reserve the strip the toast sits in, so it never covers the top bar or the home hero. */
+body:has(> .pwa-toasts) #app { padding-top: calc(max(var(--sp-4), env(safe-area-inset-top)) + var(--tap-big) + var(--sp-2)); }
+.update-toast { pointer-events: auto; min-height: var(--tap-min); border: 0; font: inherit; font-weight: var(--fw-bold); cursor: pointer; }
+.update-toast .ic { width: var(--ic-sm); height: var(--ic-sm); }

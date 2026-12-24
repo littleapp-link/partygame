@@ -1,0 +1,102 @@
+/* Shared motion (STYLE §7): transform/opacity only, token durations and easings, reduced-motion fallbacks at the end.
+   Use the .anim-* classes once on an element (re-add after a reflow to replay; kit.replay() does that). */
+@keyframes pg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pg-screen-in { from { opacity: 0; transform: translateY(var(--sp-2)); } to { opacity: 1; transform: none; } }
+@keyframes pg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pg-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes pg-shake { 0%, 100% { transform: none; } 20% { transform: translateX(calc(-1 * var(--sp-2))); } 40% { transform: translateX(var(--sp-2)); } 60% { transform: translateX(calc(-1 * var(--sp-1))); } 80% { transform: translateX(var(--sp-1)); } }
+@keyframes pg-flip { from { opacity: 0; transform: perspective(800px) rotateY(90deg); } to { opacity: 1; transform: perspective(800px) rotateY(0); } }
+@keyframes pg-cup-lift { 0% { transform: none; } 40% { transform: translateY(-8%) rotate(-2deg); } 100% { opacity: 0; transform: translateY(-90%) rotate(-10deg); } }
+/* Liar's Dice reveal: the cup sits, wobbles, then lifts off before the dice under it tumble in (transform; fades only at the top). */
+@keyframes pg-cup-reveal { 0%, 20% { transform: none; } 30% { transform: rotate(-4deg); } 40% { transform: rotate(3deg); }
+  50% { transform: translateY(-6%); opacity: 1; } 100% { transform: translateY(-120%) rotate(-8deg); opacity: 0; } }
+@keyframes pg-tumble {
+  0% { opacity: 0; transform: translate(-30%, -60%) rotate(-200deg) scale(.7); }
+  60% { opacity: 1; transform: translate(4%, 4%) rotate(14deg) scale(1.04); }
+  80% { transform: translate(-2%, 0) rotate(-5deg); }
+  100% { transform: none; }
+}
+@keyframes pg-bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.25); } }
+@keyframes pg-slide-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pg-confetti {
+  0% { opacity: 1; transform: translate3d(0, -10vh, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0), 105vh, 0) rotate(var(--rot, 360deg)); }
+}
+@keyframes pg-draw-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes pg-bob { 0%, 100% { transform: none; } 50% { transform: translateY(calc(-1 * var(--sp-1))) rotate(-2deg); } }
+@keyframes pg-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+/* PG-52 build-up: a 1.4 s drumroll before a public reveal. Same keyframes, length and element count for every outcome. */
+@keyframes pg-drum { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes pg-tally-in { from { opacity: 0; transform: translateY(var(--sp-2)) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes pg-stamp { 0% { opacity: 0; transform: scale(1.6) rotate(-8deg); } 60% { opacity: 1; transform: scale(.94) rotate(-3deg); } 100% { opacity: 1; transform: rotate(-3deg); } }
+@keyframes pg-tick { 0% { opacity: 0; transform: scale(1.4); } 30% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.9); } }
+@keyframes pg-tile-in { from { opacity: 0; transform: translateY(var(--sp-3)) scale(.97); } to { opacity: 1; transform: none; } }
+
+.anim-screen-in:has(.scr-buildup) { animation-name: pg-fade-in; } /* no transform while a build-up is up: a transformed #app would shrink its fixed full-bleed band to the column (PG-82) */
+.anim-screen-in { animation: pg-screen-in var(--dur-screen) var(--ease-out) backwards; } /* backwards: no transform left on #app afterwards, so fixed stages (build-up, curtain) fill the viewport */
+.anim-fade-in { animation: pg-fade-in var(--dur-ui) var(--ease-out) both; }
+.anim-pop { animation: pg-pop var(--dur-reveal) var(--ease-pop) both; }
+.anim-shake { animation: pg-shake var(--dur-reveal) var(--ease-out); }
+.anim-flip { animation: pg-flip var(--dur-reveal) var(--ease-out) both; backface-visibility: hidden; }
+.anim-cup-lift { animation: pg-cup-lift var(--dur-reveal) var(--ease-in) forwards; transform-origin: 50% 100%; }
+.anim-cup-reveal { animation: pg-cup-reveal calc(var(--dur-reveal) + var(--dur-ui)) var(--ease-in) both; animation-delay: var(--delay, 0ms); transform-origin: 50% 100%; }
+.anim-tumble { animation: pg-tumble calc(var(--dur-reveal) + var(--dur-ui)) var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+.anim-bump { animation: pg-bump var(--dur-ui) var(--ease-pop); }
+.anim-slide-up { animation: pg-slide-up var(--dur-screen) var(--ease-out) both; }
+.anim-draw-in { animation: pg-draw-in var(--dur-ui) var(--ease-out) both; transform-box: fill-box; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.anim-bob { animation: pg-bob calc(var(--dur-celebrate) * 3) var(--ease-out) 2; }
+.mascot .m-arm-r { transform-box: fill-box; transform-origin: 0% 100%; animation: pg-wave var(--dur-celebrate) var(--ease-out) 2; }
+/* PG-82 home brand moment: Pip blinks now and then (home only), and each game tile art gives one little hop after the tiles land. */
+@keyframes pg-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+@keyframes pg-tile-hop { 0%, 100% { transform: none; } 40% { transform: translateY(calc(-1 * var(--sp-1))) rotate(-6deg); } 70% { transform: rotate(3deg); } }
+.home-hero .mascot .m-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: pg-blink calc(var(--dur-celebrate) * 9) linear calc(var(--dur-celebrate) * 3) infinite; }
+.gtile .gtile-art { animation: pg-tile-hop var(--dur-celebrate) var(--ease-pop) 1 backwards; animation-delay: calc(var(--dur-screen) + var(--delay, 0ms) + var(--dur-celebrate)); }
+.anim-drum { animation: pg-drum var(--dur-beat) var(--ease-out) 4; }
+.anim-tally-in { animation: pg-tally-in var(--dur-ui) var(--ease-pop) both; animation-delay: var(--delay, 0ms); }
+.anim-stamp { animation: pg-stamp var(--dur-reveal) var(--ease-pop) both; }
+.anim-tick { animation: pg-tick var(--dur-beat) var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+.anim-tile-in { animation: pg-tile-in var(--dur-screen) var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+
+/* Confetti layer (kit confetti()): pieces fall once, then the layer removes itself. */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: var(--z-base); }
+/* PG-63: confetti falls over the win band and the page, but behind every other result block (chips, rows, cards stay readable). */
+.res-band .res-winners, .res-band .res-headline, .res-band .muted { position: relative; z-index: calc(var(--z-base) + 1); }
+.scr:has(.res-band) .scr-main > :not(.res-band):not(.confetti-badge), .scr:has(.res-band) .scr-side > * { position: relative; z-index: calc(var(--z-base) + 1); }
+.confetti-piece { position: absolute; top: 0; width: var(--sp-3); height: var(--sp-3); opacity: 0;
+  animation: pg-confetti calc(var(--dur-celebrate) * 2.4) var(--ease-in) forwards; animation-delay: var(--delay, 0ms); }
+.confetti-badge { display: none; }
+/* PG-64: band confetti stops at the bottom of the win band (--fall) and fades out there. */
+@keyframes pg-confetti-band { 0% { opacity: 1; transform: translate3d(0, -10vh, 0) rotate(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--dx, 0), var(--fall, 30vh), 0) rotate(var(--rot, 360deg)); } }
+/* PG-82: the band layer is inside the win band (position: relative), not fixed to the viewport. */
+.res-band { position: relative; }
+.confetti.band { position: absolute; inset: 0; }
+.confetti.band .confetti-piece { animation-name: pg-confetti-band; }
+
+/* juice pass 2 */
+@keyframes pg-flash { 0% { opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pg-flip-out { from { transform: perspective(800px) rotateY(0); } to { transform: perspective(800px) rotateY(90deg); } }
+@keyframes pg-peg-drop { 0% { opacity: 0; transform: translateY(calc(-1 * var(--sp-6))) scale(.6); } 70% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+@keyframes pg-dot-fill { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pg-win-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(calc(var(--win-chip-scale) + .1)); opacity: 1; } 100% { transform: scale(var(--win-chip-scale)); opacity: 1; } }
+.anim-flash { animation: pg-flash var(--dur-flash) var(--ease-out) forwards; }
+.anim-flip-out { animation: pg-flip-out calc(var(--dur-flip) / 2) var(--ease-in) forwards; }
+.anim-flip-in { animation: pg-flip calc(var(--dur-flip) / 2) var(--ease-out) both; animation-delay: var(--delay, 0ms); }
+.anim-peg-drop { animation: pg-peg-drop var(--dur-reveal) var(--ease-pop) both; animation-delay: var(--delay, 0ms); }
+.anim-dot-fill { animation: pg-dot-fill var(--dur-ui) var(--ease-pop) both; animation-delay: var(--delay, 0ms); }
+.anim-win-pop { animation: pg-win-pop var(--dur-reveal) var(--ease-pop) both; animation-delay: var(--delay, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-flash { animation: pg-fade-in var(--dur-ui) linear forwards; }
+  .anim-flip-out, .anim-flip-in, .anim-peg-drop, .anim-dot-fill { animation: none; }
+  .anim-win-pop { animation: none; transform: scale(var(--win-chip-scale)); }
+  .anim-screen-in, .anim-fade-in, .anim-pop, .anim-shake, .anim-flip, .anim-tumble, .anim-bump, .anim-slide-up, .anim-bob, .anim-draw-in,
+  .anim-drum, .anim-tally-in, .anim-stamp, .anim-tick, .anim-tile-in,
+  .mascot .m-arm-r, .home-hero .mascot .m-eye, .gtile .gtile-art { animation: none; }
+  /* A lifted cup must still end up out of the way: jump to the end state. */
+  .anim-cup-lift, .anim-cup-reveal { animation: none; opacity: 0; }
+  .confetti-piece { display: none; }
+  .confetti-badge { display: flex; }
+  /* Build-up stays a calm pause: the ticks show statically, the stamp just appears. */
+  .anim-tick { opacity: 1; }
+}

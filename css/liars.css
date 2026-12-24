@@ -1,0 +1,115 @@
+/* Liar's Dice / 大話骰 (PG-19). Tokens only (public/tokens.css); motion classes from motion.css. */
+
+/* ---------- setup ---------- */
+.ld-sum { margin: 0; font-weight: var(--fw-bold); }
+
+/* ---------- shared bits ---------- */
+.ld-bidline { display: inline-flex; align-items: center; gap: var(--sp-2); font-family: var(--font-num); font-weight: var(--fw-black);
+  font-size: var(--fs-hero); line-height: 1; font-variant-numeric: tabular-nums; }
+.ld-bidline .die { width: calc(var(--die) * 1.15); height: calc(var(--die) * 1.15); }
+.ld-bidline.sm { font-size: var(--fs-md); gap: var(--sp-1); }
+.ld-bidline.sm .die { width: calc(var(--die-sm) * .7); height: calc(var(--die-sm) * .7); border-width: var(--bw); }
+.ld-dice { display: flex; flex-wrap: wrap; gap: var(--sp-2); position: relative; }
+.ld-dw { display: inline-flex; flex-direction: column; align-items: center; gap: var(--sp-1); }
+.ld-tag { font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 1; min-height: 1em; color: var(--c-text); }
+.ld-tag:empty { visibility: hidden; }
+.ld-cup { position: absolute; inset: calc(-1 * var(--sp-1)); display: grid; place-items: center; border-radius: var(--r-md);
+  background: var(--c-surface-2); color: var(--c-primary); pointer-events: none; }
+.ld-cup .ic { width: var(--die); height: var(--die); }
+
+/* ---------- turn ---------- */
+.ld-turn .scr-main { gap: var(--sp-3); }
+.ld-hint { margin: 0; font-size: var(--fs-sm); }
+.ld-bidcard { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); }
+.ld-bidcard.first p { margin: 0; }
+.ld-tobeat { margin: 0; font-size: var(--fs-sm); color: var(--c-muted); font-weight: var(--fw-bold); }
+.ld-bidcard.first .ld-tobeat { font-size: var(--fs-lg); color: var(--c-text); }
+.ld-bigbid { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+.ld-by { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--c-muted); font-weight: var(--fw-bold); min-width: 0; overflow-wrap: anywhere; }
+.ld-by .shape { width: var(--peg); height: var(--peg); flex: none; }
+
+.secret-card.ld-minecard { height: auto; min-height: calc(var(--die) + var(--tap)); padding: var(--sp-3); }
+.ld-minecard .secret-body { display: block; font-size: var(--fs-md); font-weight: var(--fw-regular); overflow: visible; -webkit-line-clamp: none; }
+.ld-mine { position: relative; display: flex; justify-content: center; }
+.ld-mine .ld-dice { justify-content: center; }
+.ld-mine .ld-tag { color: var(--c-accent); }
+.ld-mine.many .die { width: var(--die-sm); height: var(--die-sm); }
+.ld-mine.many .ld-cup .ic { width: var(--die-sm); height: var(--die-sm); }
+
+.ld-picker { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-3); }
+.ld-faces { display: grid; grid-template-columns: repeat(6, minmax(var(--tap-min), 1fr)); gap: var(--sp-1); }
+.ld-face { padding: 0; min-height: var(--tap); display: grid; place-items: center; border-radius: var(--r-sm); background: var(--c-surface); }
+.ld-face .die { width: calc(var(--die-sm) * .85); height: calc(var(--die-sm) * .85); }
+.ld-face[aria-checked="true"] { background: var(--c-primary); border-color: var(--c-primary); box-shadow: 0 0 0 var(--bw-2) var(--c-gold); }
+.ld-face[aria-checked="true"] .die { border-color: var(--c-on-primary); }
+.ld-face[aria-disabled="true"] { opacity: var(--o-disabled); cursor: not-allowed; }
+.ld-face[aria-disabled="true"] .die { border-style: dashed; }
+.ld-only { margin: 0; text-align: center; }
+
+.ld-bidbtn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); font-family: var(--font-num); }
+.ld-bidbtn .die { color: var(--c-text); }
+
+.ld-fold { border: var(--bw) solid var(--c-line); border-radius: var(--r-md); background: var(--c-surface); }
+.ld-fold > summary { min-height: var(--tap); display: flex; align-items: center; padding: 0 var(--sp-4); font-weight: var(--fw-bold); cursor: pointer; }
+.ld-fold[open] > summary { border-bottom: var(--bw) solid var(--c-line); }
+.ld-fold > ul, .ld-fold > ol { margin: 0; padding: var(--sp-2) var(--sp-3); list-style: none; }
+.ld-table, .ld-hist { display: flex; flex-direction: column; gap: var(--sp-1); }
+.ld-table { margin: 0; padding: 0; list-style: none; }
+.ld-table li, .ld-histrow { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-width: 0; }
+.ld-table .pill, .ld-histrow .pill { min-width: 0; max-width: 60%; }
+.ld-table li.out .pill { opacity: var(--o-disabled); text-decoration: line-through; }
+.ld-count { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.ld-outlines { display: inline-flex; gap: var(--sp-1); }
+.ld-outlines i { width: var(--sp-3); height: var(--sp-3); border: var(--bw-2) solid var(--c-muted); border-radius: var(--sp-1); }
+.ld-n { font-family: var(--font-num); font-weight: var(--fw-black); min-width: 2ch; text-align: end; }
+
+/* Phone: Challenge | Bid side by side in the sticky bar (spec §3). */
+@media (max-width: 599px) {
+  .ld-turn .actbar { flex-direction: row; }
+  .ld-turn .actbar > button { flex: 1 1 0; min-width: 0; padding-inline: var(--sp-2); }
+  .ld-turn .actbar > .ld-bidbtn { flex-grow: 2; }
+}
+/* Short phones: tighter rhythm so both fold summaries clear the action bar with taller fallback fonts. */
+@media (max-width: 599px) and (max-height: 759px) {
+  .ld-turn, .ld-turn .scr-body, .ld-turn .scr-main { gap: var(--sp-2); }
+  .ld-turn .ld-bidcard { padding-block: var(--sp-2); }
+  .ld-turn .ld-picker { gap: var(--sp-2); padding-block: var(--sp-2); }
+}
+/* Short landscape: hero actions first in the right column (common §9). */
+@media (max-height: 499px) and (orientation: landscape) {
+  .ld-hint { display: none; }
+}
+
+.ld-askbid { display: flex; justify-content: center; padding: var(--sp-3) 0; }
+
+/* ---------- reveal ---------- */
+.ld-chline { margin: 0; font-weight: var(--fw-bold); overflow-wrap: anywhere; }
+.ld-countbox { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); text-align: center; }
+.ld-countrow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-3); }
+.ld-countlbl { font-weight: var(--fw-bold); color: var(--c-muted); }
+.ld-num { display: inline-block; font-family: var(--font-num); font-size: var(--fs-hero); font-weight: var(--fw-black); line-height: 1;
+  font-variant-numeric: tabular-nums; min-width: 2ch; color: var(--c-gold); }
+.ld-of { color: var(--c-muted); }
+.ld-verdict { margin: 0; padding: var(--sp-1) var(--sp-4); border: var(--bw-2) solid currentColor; border-radius: var(--r-sm);
+  font-size: var(--fs-xl); font-weight: var(--fw-black); text-transform: uppercase; }
+.ld-verdict.true { color: var(--c-ok); }
+.ld-verdict.false { color: var(--c-accent); }
+.ld-seats { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+@media (min-width: 1024px) { .ld-reveal .ld-seats { grid-template-columns: repeat(auto-fill, minmax(calc(var(--side-w) * .9), 1fr)); } }
+.ld-seat { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border: var(--bw) solid var(--c-line);
+  border-radius: var(--r-md); background: var(--c-surface); }
+.ld-seat.lost { border: var(--bw-2) solid var(--c-accent); }
+.ld-seat.gone { opacity: var(--o-disabled); }
+.ld-seathead { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-width: 0; }
+.ld-seathead .pill { min-width: 0; }
+.ld-revdice { gap: var(--sp-1); }
+.ld-lose { flex: none; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-on-accent);
+  font-family: var(--font-num); font-weight: var(--fw-black); font-size: var(--fs-sm); }
+.ld-reveal [hidden], .ld-final [hidden] { display: none !important; }
+.ld-dw.ld-going { transition: opacity var(--dur-ui) var(--ease-out); opacity: var(--o-disabled); }
+.ld-dw.ld-going .die { border-style: dashed; }
+.ld-out-line { margin: 0; font-weight: var(--fw-bold); }
+.ld-starts { margin: 0; font-weight: var(--fw-bold); }
+.ld-sidehead { margin: 0; font-size: var(--fs-md); }
+.ld-final h2 { font-size: var(--fs-lg); }
+@media (prefers-reduced-motion: reduce) { .ld-dw.ld-going { transition: none; } }

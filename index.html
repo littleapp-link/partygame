@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1714" media="(prefers-color-scheme: dark)">
+  <title>Party Games</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Pre-paint prefs (no flash): same keys as src/ui/prefs.ts. jade = no data-palette attribute (D-017). -->
+  <script>try{var d=document.documentElement,s=localStorage,p=s.getItem('pg.palette'),t=s.getItem('pg.theme'),l=s.getItem('pg.lang');if(/^(night|candy|arcade)$/.test(p))d.setAttribute('data-palette',p);if(t=='light'||t=='dark')d.setAttribute('data-theme',t);if(l=='zh-Hant'||(!l&&/^zh/i.test(navigator.language)))d.lang='zh-Hant-HK'}catch(e){}</script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F7B5F'/%3E%3Ccircle cx='11' cy='14' r='3.5' fill='white'/%3E%3Ccircle cx='21' cy='14' r='3.5' fill='white'/%3E%3Cpath d='M12 21q4 4 8 0' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="modulepreload" href="js/ui/main.js">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><section lang="en"><h1>About</h1><p>Free party games for one shared device or online rooms. No install, no accounts, no in-app purchases.</p><ul><li><a href="rules/whos-the-spy.html">Who's the Spy</a>: Everyone gets a word. One word is different. Find the spy.</li><li><a href="rules/code-breaker.html">Code Breaker</a>: Crack the hidden code of shapes. Fewest guesses wins.</li><li><a href="rules/liars-dice.html">Liar's Dice</a>: Bid on how many dice are on the table, or call the bluff. Last player with dice wins.</li><li><a href="rules/dice.html">Roll the Dice</a>: Roll dice for any party game. Keep them under your cup or show everyone.</li><li><a href="rules/charades.html">Act It Out</a>: Act, describe or guess the word on the screen before time runs out. Play in teams or every player for themselves.</li><li><a href="rules/fake-artist.html">Odd Brush Out</a>: Everyone adds one stroke to a shared drawing of a secret word. One player does not know the word. Find the fake artist.</li><li><a href="rules/draw-guess.html">Doodle Guess</a>: One player draws a secret word, everyone else races to guess it. Faster guesses score more.</li><li><a href="rules/doodle-chain.html">Doodle Chain</a>: Pass a word around: draw what you read, write what you see. Watch every chain change at the end.</li></ul></section><hr><section lang="zh-Hant-HK"><h1>關於</h1><p>免費派對遊戲，可以用一部裝置輪流玩，也可以開線上房間。無需安裝、無需帳戶，也沒有程式內購買。</p><ul><li><a href="rules/whos-the-spy.html">誰是臥底</a>: 每人獲派一個詞語，其中一個不同。找出臥底。</li><li><a href="rules/code-breaker.html">解碼高手</a>: 破解隱藏的圖形密碼。猜測次數最少者勝出。</li><li><a href="rules/liars-dice.html">大話骰</a>: 叫出桌上有多少顆骰子，或者揭穿對方的謊話。最後仍有骰子的玩家勝出。</li><li><a href="rules/dice.html">擲骰子</a>: 為任何派對遊戲擲骰子。可蓋在骰盅內，或揭盅給大家看。</li><li><a href="rules/charades.html">比手劃腳</a>: 限時內做動作或給提示，讓大家猜出題目。可分組或個人比賽。</li><li><a href="rules/fake-artist.html">冒牌畫家</a>: 每人輪流加一筆，合力畫出秘密詞語，但有一人不知道詞語。找出冒牌畫家！</li><li><a href="rules/draw-guess.html">你畫我猜</a>: 一人畫秘密詞語，其他人搶答，越快猜中得分越高。</li><li><a href="rules/doodle-chain.html">傳畫接力</a>: 看字畫圖，看圖寫字，最後看看每條接力變成甚麼。</li></ul></section><p><a href="rules.html">How to play</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p></noscript>
+  <script type="module" src="js/ui/main.js"></script>
+</body>
+</html>

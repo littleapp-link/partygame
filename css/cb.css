@@ -1,0 +1,203 @@
+/* Code Breaker (PG-19, docs/design/screens/code-breaker.md). Tokens only; peg colours come from the kit shapes (--pc-*). */
+
+/* ---------- setup ---------- */
+.cb-sum { font-weight: var(--fw-bold); margin: 0; }
+.cb-preview { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.cb-preview .shape { width: calc(var(--peg) + var(--sp-1)); height: calc(var(--peg) + var(--sp-1)); }
+.cb-set .muted { margin: 0; font-size: var(--fs-sm); }
+.cb-set .muted:empty { display: none; }
+
+/* ---------- board ---------- */
+.cb-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: var(--sp-6); }
+.cb-count { margin: 0; font-weight: var(--fw-bold); font-family: var(--font-num); }
+.cb-slots { display: flex; gap: var(--sp-2); padding: var(--sp-3); border: var(--bw) solid var(--c-line); border-radius: var(--r-md);
+  background: var(--c-surface); justify-content: center; }
+.cb-slot { flex: 0 1 calc(var(--tap) + var(--sp-2)); min-width: var(--tap-min); padding: 0; aspect-ratio: 1; border-style: dashed;
+  border-radius: var(--r-sm); }
+.cb-slot .shape { width: 70%; height: 70%; }
+.cb-slot.sel { border-style: solid; border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); }
+.cb-slot-n { color: var(--c-muted); font-family: var(--font-num); }
+.cb-slot:disabled { opacity: 1; }
+.cb-hint { margin: 0; font-size: var(--fs-sm); }
+
+.cb-pal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.cb-sym { position: relative; flex-direction: column; gap: var(--sp-1); min-height: var(--tap-big); padding: var(--sp-1);
+  font-size: var(--fs-sm); line-height: 1.15; }
+.cb-sym .shape { width: var(--sp-6); height: var(--sp-6); }
+.cb-sym-name { font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+.cb-sym.used { opacity: var(--o-disabled); cursor: not-allowed; }
+.cb-sym.used::after { content: ""; position: absolute; left: var(--sp-2); right: var(--sp-2); top: 50%; border-top: var(--bw-2) solid var(--c-text);
+  transform: rotate(-20deg); }
+.cb-key { position: absolute; top: var(--sp-1); left: var(--sp-2); font-size: var(--fs-xs); color: var(--c-muted); font-family: var(--font-num); }
+
+.cb-result { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-lg); font-weight: var(--fw-bold); }
+.cb-result:empty { display: none; }
+.cb-result.cracked { color: var(--c-text); }
+.cb-crown { color: var(--c-gold); }
+.cb-out { font-size: var(--fs-md); font-weight: var(--fw-regular); flex-basis: 100%; }
+
+/* feedback dots: filled = right place, ring = wrong place, dash = none */
+.cb-dots { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; }
+.cb-dot { display: inline-block; width: var(--sp-3); height: var(--sp-3); border-radius: var(--r-pill); border: var(--bw-2) solid var(--c-text); flex: none; }
+.cb-dot.x { background: var(--c-text); }
+.cb-dot.o { background: transparent; }
+.cb-dot.n { border: 0; height: var(--bw-2); background: var(--c-line); border-radius: 0; }
+.cb-dots .anim-pop, .cb-code .anim-flip { animation-delay: var(--delay, 0ms); }
+
+.cb-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); }
+.cb-legend > span { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.cb-h { font-size: var(--fs-md); margin: var(--sp-2) 0 0; }
+.cb-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.cb-row { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap); padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm); background: var(--c-surface); border: var(--bw) solid var(--c-line); }
+.cb-row.cracked { border-color: var(--c-gold); box-shadow: inset 0 0 0 var(--bw-2) var(--c-gold); }
+.cb-num { min-width: var(--sp-5); color: var(--c-muted); font-family: var(--font-num); text-align: end; }
+.cb-pegs { display: inline-flex; gap: var(--sp-1); flex-wrap: wrap; }
+.cb-row .peg { width: auto; height: auto; }
+.cb-row .cb-dots { margin-inline-start: auto; }
+
+.cb-others { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0; font-size: var(--fs-sm); }
+.cb-oth-h { font-weight: var(--fw-bold); }
+.cb-oth { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.cb-oth .ic { width: var(--ic-sm); height: var(--ic-sm); color: var(--c-ok); }
+
+@media (min-width: 600px) {
+  .cb-slot { flex-basis: calc(var(--tap) + var(--sp-5)); }
+  .cb-board .scr-side { max-height: calc(100dvh - var(--sp-8) * 2); overflow-y: auto; }
+}
+@media (min-width: 1024px) {
+  .cb-pal { grid-template-columns: repeat(auto-fit, minmax(calc(var(--tap) + var(--sp-5)), 1fr)); }
+}
+
+/* Short landscape / 200 % zoom (common §9): board left, Check at the top of the right column, then legend + history. */
+@media (max-height: 499px) and (orientation: landscape) {
+  .cb-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+    column-gap: var(--sp-5); align-content: start; }
+  .cb-board > .topbar { grid-column: 1 / -1; }
+  .cb-board > .scr-body { display: contents; }
+  .cb-board .scr-main { grid-column: 1; grid-row: 2 / span 2; }
+  .cb-board > .actbar { grid-column: 2; grid-row: 2; }
+  .cb-board .scr-side { grid-column: 2; grid-row: 3; position: static; max-height: none; }
+  .cb-hint { display: none; }
+}
+
+/* ---------- cover ---------- */
+.cb-cover .secret-card { width: 100%; }
+
+/* ---------- results: code reveal + all boards ---------- */
+.cb-reveal { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
+.cb-code { display: flex; gap: var(--sp-2); justify-content: center; width: 100%; }
+.cb-code-slot { position: relative; display: grid; place-items: center; flex: 0 1 calc(var(--tap) + var(--sp-2)); min-width: var(--tap-min); aspect-ratio: 1;
+  border-radius: var(--r-sm); background: var(--c-surface-2); border: var(--bw) solid var(--c-line); }
+.cb-q { grid-area: 1 / 1; font-size: var(--fs-xl); font-weight: var(--fw-black); color: var(--c-muted); }
+.cb-code-slot .peg { grid-area: 1 / 1; width: 100%; height: 100%; background: var(--c-surface); }
+.cb-code-slot .shape { width: 70%; height: 70%; }
+.cb-cols { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--tap) * 6.5)), 1fr)); }
+.cb-col { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-2); border-radius: var(--r-md); border: var(--bw) solid var(--c-line); min-width: 0; }
+.cb-col.win { border-color: var(--c-gold); box-shadow: inset 0 0 0 var(--bw-2) var(--c-gold); }
+.cb-col-h { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.cb-col .cb-row { gap: var(--sp-2); }
+.cb-cols { align-items: start; }
+.cb-hist .cb-late { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-code .anim-flip, .cb-dots .anim-pop { animation: none; }
+}
+/* Juice (juice-pass): guesses-left meter and "Last try!" (text + icon + warn colour). */
+.cb-meter { display: inline-flex; gap: 3px; align-items: center; }
+.cb-meter i { width: var(--sp-2); height: var(--sp-2); border-radius: 50%; border: var(--bw) solid var(--g-code-breaker); }
+.cb-meter i.on { background: var(--g-code-breaker); }
+.cb-lasttry { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--c-warn); font-weight: var(--fw-black); }
+
+.cb-lasttry[hidden] { display: none; }
+.cb-head { flex-wrap: wrap; }
+
+/* juice-pass-2: the code in the win band (pegs 2 x --peg, shape + colour), best try with gold rings */
+.cb-bigcode { gap: var(--sp-3); flex-wrap: wrap; }
+.cb-bigcode .peg { width: calc(var(--peg) * 2); height: calc(var(--peg) * 2); box-shadow: 0 0 0 var(--bw-2) var(--c-on-game); }
+.cb-best .peg.cb-right { box-shadow: 0 0 0 var(--bw-2) var(--c-gold); }
+/* PG-60: reveal pegs on a light tile, big shape in its real colour (was outline-on-hue, low contrast), like the best-try row. */
+.cb-bigcode .peg { background: var(--c-surface); border-radius: var(--r-md); }
+.cb-bigcode .peg .shape { width: 72%; height: 72%; }
+
+/* ---------- PG-61 party framing (spec 6b) ---------- */
+.cb-style-l { margin: 0; font-weight: var(--fw-bold); }
+.cb-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.cb-styles .cb-style { display: grid; justify-content: stretch; justify-items: start; grid-template-columns: auto 1fr; align-items: center; gap: var(--sp-1) var(--sp-2); text-align: start;
+  min-height: var(--tap-big); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); }
+.cb-style .cb-style-t { font-weight: var(--fw-bold); }
+.cb-style .cb-style-h { grid-column: 1 / -1; font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--c-muted); line-height: 1.3; }
+.cb-style[aria-checked="true"] { border-color: var(--c-primary); box-shadow: inset 0 0 0 var(--bw-2) var(--c-primary); }
+
+.cb-heat { display: inline-flex; gap: var(--sp-1); }
+.cb-heat i { width: var(--sp-4); height: var(--sp-4); border-radius: var(--r-pill); border: var(--bw-2) solid var(--c-line); }
+.cb-heat i.on { background: var(--c-text); border-color: var(--c-text); }
+.cb-round-line { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-bold); text-align: center; }
+.cb-heat-l { margin: 0; font-size: var(--fs-sm); }
+.cb-heats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.cb-heat-row { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--tap); padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md); background: var(--c-surface); border: var(--bw) solid var(--c-line); }
+.cb-heat-row .cb-heat { margin-inline-start: auto; }
+.cb-heat-row > .pill { min-width: 0; }
+
+.cb-banner { display: flex; align-items: center; gap: var(--sp-2); margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md);
+  background: var(--c-surface); border: var(--bw-2) solid var(--c-primary); font-weight: var(--fw-bold); }
+.cb-banner.pass { background: var(--c-primary); color: var(--c-on-primary); font-size: var(--fs-lg); }
+.cb-banner[hidden] { display: none; }
+.cb-by { font-size: var(--fs-sm); color: var(--c-muted); min-width: 0; max-width: 6em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cb-rev-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.cb-step { margin: var(--sp-2) 0 0; font-family: var(--font-num); color: var(--c-muted); }
+.cb-step:empty { display: none; }
+.cb-showall { margin-inline-start: auto; }
+.cb-showall[hidden], .cb-row[hidden] { display: none; }
+.cb-row.cb-wait { color: transparent; background: none; border-style: dashed; box-shadow: none; }
+.cb-hist .cb-row.cb-wait:not([data-more]) { display: none; } /* PG-87: only the first waiting try shows, as one "N more" row */
+.cb-row.cb-wait[data-more] { position: relative; }
+.cb-row.cb-wait[data-more]::after { content: attr(data-more); position: absolute; inset: 0; display: grid; place-items: center; color: var(--c-muted); font-size: var(--fs-sm); }
+.cb-row.cb-wait > * { visibility: hidden; } /* PG-64: a waiting try is a dashed empty slot (same size, nothing to read), not blank card space */
+
+/* PG-62 CB1: the round card is a band in the game hue: leader call, then big heat pegs per player (crown on the leaders). */
+.cb-round-card { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-4); min-height: 60dvh; padding: var(--sp-6) var(--sp-4);
+  background: var(--g, var(--c-primary)); color: var(--c-on-game); border-radius: var(--r-lg); }
+.cb-round-card .cb-round-line { font-size: var(--fs-hero); font-weight: var(--fw-black); line-height: 1.1; text-wrap: balance; }
+.cb-round-card .cb-heat-l { color: var(--c-on-game); opacity: .9; text-align: center; font-weight: var(--fw-bold); }
+.cb-round-card .cb-heat-row { flex-wrap: wrap; background: none; border: var(--bw-2) solid color-mix(in srgb, var(--c-on-game) 35%, transparent); }
+.cb-round-card .cb-heat-row.lead { border-color: var(--c-on-game); }
+.cb-round-card .cb-crown { width: var(--ic); height: var(--ic); color: var(--c-on-game); flex: none; }
+.cb-round-card .pill { color: var(--c-text); }
+.cb-round-card .cb-heat { gap: var(--sp-2); }
+.cb-round-card .cb-heat i { width: var(--peg); height: var(--peg); border-color: var(--c-on-game); opacity: .55; }
+.cb-round-card .cb-heat i.on { background: var(--c-on-game); border-color: var(--c-on-game); opacity: 1; }
+.cb-round-card .ic:not(.cb-crown) { color: var(--c-on-game); }
+@media (min-width: 600px) { .cb-round-card .cb-heat i { width: calc(var(--peg) * 1.5); height: calc(var(--peg) * 1.5); } }
+.cb-round-card .cb-heats { width: 100%; max-width: var(--content-phone); margin-inline: auto; }
+
+/* PG-62 CB4: crew turn strip (current codebreaker raised and ringed) and one tries bar in the game hue. */
+.cb-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.cb-strip li { opacity: .6; transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
+.cb-strip li.cur { opacity: 1; transform: scale(1.08); }
+.cb-strip li.cur .pill { border-color: var(--g, var(--c-primary)); box-shadow: inset 0 0 0 var(--bw-2) var(--g, var(--c-primary)); }
+.cb-trybar { flex: 1 1 calc(var(--sp-8) * 2); height: var(--sp-3); border-radius: var(--r-pill); overflow: hidden; gap: 0;
+  background: color-mix(in srgb, var(--g-code-breaker) 18%, var(--c-surface)); border: var(--bw) solid var(--g-code-breaker); }
+.cb-trybar .cb-tryfill { display: block; width: 100%; height: 100%; border: 0; border-radius: 0; background: var(--g-code-breaker);
+  transform-origin: left; transition: transform var(--dur-ui) var(--ease-out); }
+[dir="rtl"] .cb-trybar .cb-tryfill { transform-origin: right; }
+@media (prefers-reduced-motion: reduce) { .cb-strip li, .cb-trybar .cb-tryfill { transition: none; } }
+
+/* PG-82: on phones a waiting try collapses to a thin dashed stub (no tall empty slots, no extra scrolling); it grows as the try is revealed. */
+@media (max-width: 599px) { .cb-row.cb-wait { min-height: var(--sp-3); height: var(--sp-3); padding-block: 0; overflow: hidden; } }
+
+/* ---------- PG-162 online (src/ui/games/code-breaker/online.ts) ---------- */
+.cb-prog .cb-heat-row { min-height: var(--tap-min); padding: var(--sp-1) var(--sp-2); gap: var(--sp-2); }
+.cb-prog .cb-heat i { width: var(--sp-3); height: var(--sp-3); }
+.cb-prog .cb-used { font-family: var(--font-num); color: var(--c-muted); font-size: var(--fs-sm); }
+.cb-note { margin: 0; font-size: var(--fs-sm); }
+.cb-note:empty { display: none; }
+.cb-go[hidden], .cb-end[hidden] { display: none; }
+.cb-wins[hidden] { display: none; }
+.cb-online .cb-end { align-self: start; }
+.cb-online-res .cb-wait-host { margin: 0; }
+
+/* PG-171: the phone shrink of waiting rows (PG-87 line above) cut the "N more" label in half (12 px row); that one row keeps a legible height. */
+@media (max-width: 599px) { .cb-row.cb-wait[data-more] { min-height: var(--sp-6); height: var(--sp-6); } }
